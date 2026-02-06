@@ -159,8 +159,10 @@
   </div>
 
   <!-- Audio -->
-  <audio id="bgMusic" autoplay loop muted>
-    <source src="stuff/valentine_music.mp3" type="audio/mpeg">
+<audio id="bgMusic" loop>
+  <source src="stuff/valentine_music.mp3" type="audio/mpeg">
+</audio>
+
   </audio>
 
   <audio id="noSound" preload="auto">
@@ -194,6 +196,19 @@
     document.addEventListener("touchstart", enableSound);
 
     yesBtn.addEventListener("click", () => {
+
+    yesBtn.addEventListener("click", () => {
+    // Start background music (mobile-safe)
+    bgMusic.currentTime = 0;
+    bgMusic.volume = 0.1;
+    bgMusic.play().catch(() => {});
+
+    datePicker.style.display = "block";
+    noBtn.style.display = "none";
+    yesBtn.disabled = true;
+});
+
+
       datePicker.style.display = "block";
       noBtn.style.display = "none";
       yesBtn.disabled = true;
@@ -206,6 +221,11 @@
     });
 
     function moveNoButton() {
+        if (bgMusic.paused) {
+    bgMusic.volume = 0.4;
+    bgMusic.play().catch(() => {});
+}
+
       if (isMoving) return;
       isMoving = true;
 
