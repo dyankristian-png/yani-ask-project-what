@@ -183,7 +183,7 @@
     function enableSound() {
       if (bgMusic.muted) {
         bgMusic.muted = false;
-        bgMusic.volume = 0.1;
+        bgMusic.volume = 0.8;
         bgMusic.play().catch(() => {});
       }
       document.removeEventListener("click", enableSound);
